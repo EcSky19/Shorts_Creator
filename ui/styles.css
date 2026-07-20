@@ -1,0 +1,278 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.35;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f7fb;
+  color: #1d2330;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid #d7ddea;
+}
+
+.app-header h1 {
+  margin: 0 0 0.3rem;
+  font-size: 1.4rem;
+}
+
+.app-header p {
+  margin: 0;
+  color: #5a6477;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 0.8rem;
+  padding: 1rem 1.5rem 0;
+}
+
+.generation {
+  margin: 1rem 1.5rem 0;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid #d7ddea;
+  background: #fff;
+}
+
+.generation h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.05rem;
+}
+
+.generation-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.filters label.search {
+  grid-column: span 2;
+}
+
+select,
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid #c2ccdf;
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  background: #1f56cc;
+  color: #fff;
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.92;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button.secondary {
+  background: #6a7590;
+}
+
+.feedback {
+  min-height: 1.4rem;
+  margin: 0.7rem 1.5rem 0;
+  color: #125f29;
+}
+
+.feedback.error {
+  color: #b42318;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(330px, 1fr) minmax(450px, 1.3fr);
+  gap: 1rem;
+  padding: 1rem 1.5rem 1.5rem;
+  min-height: calc(100vh - 320px);
+}
+
+.library-panel,
+.detail-panel {
+  background: #fff;
+  border: 1px solid #d7ddea;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.muted {
+  color: #5a6477;
+  font-size: 0.9rem;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.7rem;
+  overflow: auto;
+  padding-right: 0.2rem;
+}
+
+.video-card {
+  border: 1px solid #ccd4e4;
+  border-radius: 10px;
+  padding: 0.7rem;
+  background: #fbfcff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.video-card.active {
+  border-color: #1f56cc;
+  box-shadow: 0 0 0 1px #1f56cc inset;
+}
+
+.video-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.video-card p {
+  margin: 0.2rem 0;
+  color: #4a556c;
+  font-size: 0.85rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  background: #e4e9f7;
+}
+
+.panel-state {
+  color: #5a6477;
+  padding: 0.7rem 0;
+}
+
+.panel-state.error {
+  color: #b42318;
+}
+
+.detail-form {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.detail-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.render-output {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.render-output a {
+  color: #1f56cc;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.render-output input[readonly] {
+  width: 100%;
+  color: #364152;
+  background: #f8faff;
+}
+
+.render-output a:hover {
+  text-decoration: underline;
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+  padding-top: 0.4rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 1080px) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters label.search {
+    grid-column: span 2;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .generation-form {
+    grid-template-columns: 1fr;
+  }
+
+  .span-2 {
+    grid-column: span 1;
+  }
+}

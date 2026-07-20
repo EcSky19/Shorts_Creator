@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Short Videos Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>Short Videos Studio</h1>
+        <p>Browse, edit, and generate creator-ready videos.</p>
+      </div>
+      <button id="refreshButton" type="button" class="secondary">Refresh</button>
+    </header>
+
+    <section class="filters">
+      <label>
+        Platform
+        <select id="platformFilter">
+          <option value="">All</option>
+          <option value="tiktok">TikTok</option>
+          <option value="reels">Reels</option>
+          <option value="shorts">Shorts</option>
+        </select>
+      </label>
+      <label>
+        Status
+        <select id="statusFilter">
+          <option value="">All</option>
+          <option value="completed">Completed</option>
+          <option value="failed">Failed</option>
+        </select>
+      </label>
+      <label class="search">
+        Search
+        <input id="queryFilter" type="search" placeholder="Find by title, variant, or prompt..." />
+      </label>
+      <button id="applyFiltersButton" type="button">Apply</button>
+    </section>
+
+    <section class="generation">
+      <h2>Create & Generate</h2>
+      <form id="generationForm" class="generation-form">
+        <label class="span-2">
+          Prompt
+          <textarea id="promptField" rows="3" required placeholder="Explain 3 editing tricks for creator retention"></textarea>
+        </label>
+        <label>
+          Platform
+          <select id="generationPlatformField">
+            <option value="shorts">Shorts</option>
+            <option value="tiktok">TikTok</option>
+            <option value="reels">Reels</option>
+          </select>
+        </label>
+        <label>
+          Duration (seconds)
+          <input id="durationField" type="number" min="1" max="600" value="40" required />
+        </label>
+        <label>
+          Brand preset
+          <input id="brandPresetField" type="text" value="brand-default" required />
+        </label>
+        <label>
+          Audience
+          <input id="audienceField" type="text" value="creators" required />
+        </label>
+        <label>
+          Tone
+          <select id="toneField">
+            <option value="educational">Educational</option>
+            <option value="promo">Promo</option>
+            <option value="storytime">Storytime</option>
+            <option value="ugc">UGC</option>
+          </select>
+        </label>
+        <div class="actions span-2">
+          <button id="createGenerateButton" type="submit">Create & Generate</button>
+        </div>
+      </form>
+    </section>
+
+    <p id="globalFeedback" class="feedback" aria-live="polite"></p>
+
+    <main class="workspace">
+      <section class="library-panel">
+        <div class="panel-header">
+          <h2>Video Library</h2>
+          <span id="libraryCount" class="muted">0 items</span>
+        </div>
+        <div id="libraryLoading" class="panel-state">Loading videos...</div>
+        <div id="libraryError" class="panel-state error hidden" role="alert"></div>
+        <div id="libraryGrid" class="video-grid" role="list"></div>
+      </section>
+
+      <section class="detail-panel">
+        <div class="panel-header">
+          <h2>Video Details</h2>
+          <span id="detailMeta" class="muted">Select a video</span>
+        </div>
+        <div id="detailLoading" class="panel-state hidden">Loading details...</div>
+        <div id="detailError" class="panel-state error hidden" role="alert"></div>
+        <form id="detailForm" class="detail-form hidden">
+          <div class="render-output">
+            <span class="muted">Rendered Output</span>
+            <a id="renderedOutputLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden"
+              >Open rendered video</a
+            >
+            <span id="renderedOutputUnavailable" class="muted">Unavailable</span>
+          </div>
+          <div class="render-output">
+            <span class="muted">Narration Script Artifact</span>
+            <a id="narrationScriptLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden"
+              >Open narration script</a
+            >
+            <input id="narrationScriptValue" type="text" readonly class="hidden" />
+            <span id="narrationScriptUnavailable" class="muted">Unavailable</span>
+          </div>
+          <label>
+            Script
+            <textarea id="scriptField" rows="7" required></textarea>
+          </label>
+          <label>
+            Title
+            <input id="titleField" type="text" required />
+          </label>
+          <label>
+            Post Caption
+            <textarea id="postCaptionField" rows="4"></textarea>
+          </label>
+          <label>
+            Hashtags (comma-separated)
+            <input id="hashtagsField" type="text" />
+          </label>
+          <label>
+            Captions
+            <textarea id="captionsField" rows="5"></textarea>
+          </label>
+          <div class="actions">
+            <button id="saveButton" type="submit">Save Edits</button>
+          </div>
+          <p id="detailFeedback" class="feedback" aria-live="polite"></p>
+        </form>
+        <div id="detailPlaceholder" class="panel-state">
+          Select a video from the library to view and edit its metadata.
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
